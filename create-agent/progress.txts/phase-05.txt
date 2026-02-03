@@ -1,0 +1,13 @@
+# Phase 5: Nullifier Action
+# Status: SKIPPED
+# ─────────────────────────────────────
+
+# FORMAT: Each entry is one line. Agents append, never overwrite.
+#   [HH:MM] STATUS file-or-task — detail
+#
+# STATUS values: START, DONE, FAIL, SKIP, NOTE, BLOCK
+
+[00:09] SKIP nullifier action — user requested skip
+[00:09] NOTE Reference material reviewed — /home/tilo/Workspace/program-examples/zk/nullifier/ (Rust program + TS tests)
+[00:09] NOTE Would require @coral-xyz/anchor dependency and deployed nullifier program
+[00:09] NOTE Implementation approach: Anchor IDL, deriveAddressSeedV2/deriveAddressV2, getValidityProofV0, PackedAccounts

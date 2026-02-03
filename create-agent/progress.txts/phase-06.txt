@@ -1,0 +1,17 @@
+# Phase 6: Agent Integration
+# Status: COMPLETE
+# ─────────────────────────────────────
+
+# FORMAT: Each entry is one line. Agents append, never overwrite.
+#   [HH:MM] STATUS file-or-task — detail
+#
+# STATUS values: START, DONE, FAIL, SKIP, NOTE, BLOCK
+
+[00:10] START Phase 6 — agent integration
+[00:10] DONE @ai-sdk/openai swapped for @ai-sdk/anthropic — uses createAnthropic + claude-sonnet-4-20250514
+[00:10] DONE src/agent/chatbot.ts — Vercel AI SDK streaming chatbot with readline, maxSteps:10, system prompt for 11 actions
+[00:10] DONE tests/agent.test.ts — 3 scenarios: create mint, mint tokens, transfer tokens using generateText()
+[00:10] NOTE KeypairWallet requires (keypair, rpcUrl) — 2 args, not 1
+[00:10] NOTE Config type doesn't include ANTHROPIC_API_KEY — pass empty config, Anthropic key used directly by @ai-sdk/anthropic
+[00:10] DONE npm run build — exit 0
+[00:10] DONE Phase 6 — COMPLETE, gate passed (build only; devnet test requires .env with funded agent + API key)

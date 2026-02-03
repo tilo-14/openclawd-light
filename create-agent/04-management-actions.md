@@ -45,7 +45,7 @@ From Rust sources:
 ### Load Balances
 
 From `load-ata.ts`:
-- `loadAta(rpc, lightTokenAta, payer, mint, authority)` loads compressed tokens into the Light ATA
+- `loadAta(rpc, lightTokenAta, payer, mint, authority)` loads compressed tokens into the Light Token ATA
 - Derive ATA: `getAssociatedTokenAddressInterface(mint, owner)`
 
 ## Files
@@ -102,7 +102,7 @@ First try: `freeze(rpc, payer, mint, account, freezeAuthority)`
 #### src/actions/freeze.ts
 
 Action name: `FREEZE_LIGHT_ACCOUNT`
-Similes: `["freeze light account", "lock light tokens", "freeze compressed account"]`
+Similes: `["freeze light account", "lock light tokens", "freeze light token account"]`
 Schema: `{ mint, account }`
 
 #### src/tools/thaw.ts

@@ -1,0 +1,18 @@
+# Phase 3: Interop Actions
+# Status: COMPLETE
+# ─────────────────────────────────────
+
+# FORMAT: Each entry is one line. Agents append, never overwrite.
+#   [HH:MM] STATUS file-or-task — detail
+#
+# STATUS values: START, DONE, FAIL, SKIP, NOTE, BLOCK
+
+[00:05] START Phase 3 — wrap/unwrap interop actions
+[00:05] DONE src/tools/wrap.ts — uses compress() from SDK, gets SPL ATA via getAssociatedTokenAddress
+[00:05] DONE src/actions/wrap.ts — WRAP_TO_LIGHT action with zod schema
+[00:05] DONE src/tools/unwrap.ts — uses decompress() from SDK
+[00:05] DONE src/actions/unwrap.ts — UNWRAP_FROM_LIGHT action with zod schema
+[00:05] NOTE SDK naming — SDK uses compress/decompress, tools named wrapToLight/unwrapFromLight for clarity
+[00:06] DONE plugin.ts + index.ts — registered 6 methods + 6 actions
+[00:06] DONE npm run build — exit 0
+[00:06] DONE Phase 3 — COMPLETE, gate passed

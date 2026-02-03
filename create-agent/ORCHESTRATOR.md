@@ -11,7 +11,13 @@
 ## Allowed Tools
 
 - Read, Write, Edit, Glob, Grep, Bash, TodoWrite
-- MCP: `mcp__zkcompression__SearchLightProtocol`, `mcp__deepwiki__ask_question`
+- Source of truth: `/home/tilo/Workspace/docs/` (Light Protocol developer documentation)
+- Skills (read SKILL.md + references/ in each before starting):
+  - `/home/tilo/.claude/skills/sendai-agent/` — Plugin interface, framework adapters, action mapping
+  - `/home/tilo/.claude/skills/init-light/` — Primitive distinctions (light-token vs compressed token vs light-PDA vs compressed PDA)
+  - `/home/tilo/.claude/skills/light-terms/` — Terminology rules for prose, code comments, descriptions
+  - `/home/tilo/.claude/skills/testing-devnet/` — Devnet testing patterns, RPC configuration
+  - `/home/tilo/.claude/skills/code-quality/` — Code review standards, naming, structure
 
 ## Reference Documentation
 
@@ -37,6 +43,51 @@
 | nullifier program | `/home/tilo/Workspace/program-examples/zk/nullifier/programs/nullifier/src/lib.rs` |
 | nullifier TS test | `/home/tilo/Workspace/program-examples/zk/nullifier/ts-tests/nullifier.test.ts` |
 | nullifier README | `/home/tilo/Workspace/program-examples/zk/nullifier/README.md` |
+
+## Progress Logging
+
+Each phase has a progress file in `create-agent/progress.txts/phase-NN.txt`.
+
+**Agents MUST log every meaningful step** by appending lines to the file for their phase. Use Bash `echo >>` to append (never overwrite).
+
+### Format
+
+```
+[HH:MM] STATUS target — detail
+```
+
+### STATUS values
+
+| Status | Use when |
+|--------|----------|
+| START  | Beginning a file or task |
+| DONE   | File written, test passed, build succeeded |
+| FAIL   | Build error, test failure, SDK import missing |
+| SKIP   | Task skipped (not needed or deferred) |
+| NOTE   | Decision made, approach chosen, SDK detail discovered |
+| BLOCK  | Stuck after 3 retries, logged to BLOCKERS.md |
+
+### Rules
+
+1. Log START before writing each file
+2. Log DONE immediately after each file compiles or test passes
+3. Log FAIL with the error message (one line, truncated)
+4. Update the `# Status:` header line to IN_PROGRESS when starting, DONE or PARTIAL when finishing
+5. Keep entries one line each — skimmable, not prose
+
+### Example
+
+```
+[14:02] START src/tools/createMint.ts — writing tool function
+[14:03] NOTE createMintInterface requires Keypair not Wallet — added extractKeypair helper
+[14:04] DONE src/tools/createMint.ts — compiles clean
+[14:04] START src/actions/createMint.ts — writing Action definition
+[14:05] DONE src/actions/createMint.ts — compiles clean
+[14:06] START npm run build — full build check
+[14:06] DONE npm run build — exit 0, dist/ has 4 new files
+[14:07] START devnet test — create mint with 9 decimals
+[14:08] DONE devnet test — tx 4xK9...mNp confirmed
+```
 
 ## When Stuck Protocol
 

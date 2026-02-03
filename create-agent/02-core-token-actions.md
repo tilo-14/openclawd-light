@@ -74,7 +74,7 @@ Returns: `{ mint: string, transactionSignature: string }`
 ### src/actions/createMint.ts
 
 Action name: `CREATE_LIGHT_MINT`
-Similes: `["create rent-free mint", "create light token", "new light mint", "create compressed mint"]`
+Similes: `["create rent-free mint", "create light token", "new light mint", "create compressed token mint"]`
 Schema: `{ decimals, mintAuthority?, freezeAuthority?, name?, symbol?, uri? }`
 
 ### src/tools/createAta.ts

@@ -1,0 +1,23 @@
+# Phase 2: Core Token Actions
+# Status: COMPLETE
+# ─────────────────────────────────────
+
+# FORMAT: Each entry is one line. Agents append, never overwrite.
+#   [HH:MM] STATUS file-or-task — detail
+#
+# STATUS values: START, DONE, FAIL, SKIP, NOTE, BLOCK
+
+[00:01] START phase-02 — Writing core token action files
+[00:01] DONE src/tools/createMint.ts — extractKeypair helper + createLightMint tool using createMint() from SDK
+[00:01] DONE src/actions/createMint.ts — CREATE_LIGHT_MINT action with zod schema
+[00:02] DONE src/tools/createAta.ts — validation-only (compressed tokens don't use ATAs)
+[00:02] DONE src/actions/createAta.ts — CREATE_LIGHT_ATA action with zod schema
+[00:03] DONE src/tools/mintTo.ts — uses mintTo(rpc, payer, mint, dest, payer, amount)
+[00:03] DONE src/actions/mintTo.ts — MINT_LIGHT_TOKENS action with zod schema
+[00:03] DONE src/tools/transfer.ts — uses transfer(rpc, payer, mint, amount, owner, toAddress)
+[00:03] DONE src/actions/transfer.ts — TRANSFER_LIGHT_TOKENS action with zod schema
+[00:04] NOTE SDK mismatch — reference examples used *Interface suffixed fns; v0.22.x uses createMint/mintTo/transfer directly
+[00:04] NOTE freezeAuthority — SDK expects PublicKey|Signer|undefined (not null), fixed
+[00:04] DONE plugin.ts + index.ts — registered 4 methods + 4 actions
+[00:04] DONE npm run build — exit 0
+[00:04] DONE Phase 2 — COMPLETE, gate passed

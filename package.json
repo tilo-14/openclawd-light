@@ -1,0 +1,36 @@
+{
+  "name": "openclawd-light",
+  "version": "0.1.0",
+  "description": "Light Protocol plugin for SendAI Solana Agent Kit v2",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "npx ts-node tests/core-tokens.test.ts",
+    "test:interop": "npx ts-node tests/interop.test.ts",
+    "test:management": "npx ts-node tests/management.test.ts",
+    "test:nullifier": "npx ts-node tests/nullifier.test.ts",
+    "test:agent": "npx ts-node tests/agent.test.ts",
+    "chatbot": "npx ts-node src/agent/chatbot.ts",
+    "setup-agent": "npx ts-node scripts/setup-agent.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^1.2.12",
+    "@coral-xyz/anchor": "^0.32.1",
+    "@lightprotocol/compressed-token": "^0.22.0",
+    "@lightprotocol/stateless.js": "^0.22.0",
+    "@solana/spl-token": "^0.4.0",
+    "@solana/web3.js": "^1.95.0",
+    "ai": "^4.0.0",
+    "bs58": "^5.0.0",
+    "dotenv": "^16.0.0",
+    "solana-agent-kit": "^2.0.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.5.0"
+  }
+}
