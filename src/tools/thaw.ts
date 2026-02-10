@@ -1,23 +1,21 @@
-import { PublicKey } from "@solana/web3.js";
 import { SolanaAgentKit } from "solana-agent-kit";
-import { createRpc } from "@lightprotocol/stateless.js";
-import { extractKeypair } from "./createMint";
 
 export async function thawLightAccount(
-  agent: SolanaAgentKit,
-  params: {
+  _agent: SolanaAgentKit,
+  _params: {
     mint: string;
     account: string;
   },
 ): Promise<{ transactionSignature: string }> {
-  const _rpc = createRpc(agent.connection.rpcEndpoint);
-  const _payer = extractKeypair(agent);
-  const _mintPubkey = new PublicKey(params.mint);
-  const _accountPubkey = new PublicKey(params.account);
-
-  // TODO: Thaw requires a deployed CPI program (thaw instruction via CompressedTokenProgram).
-  // The convenience SDK does not export a top-level thaw function.
   throw new Error(
-    "Thaw is not yet supported. Requires a deployed CPI thaw program on devnet.",
+    "[NOT IMPLEMENTED] thawLightAccount requires a deployed Anchor CPI program.\n" +
+    "\n" +
+    "@lightprotocol/compressed-token v0.22.0 does not export a thaw() function.\n" +
+    "Thawing compressed token accounts requires:\n" +
+    "  1. Deploy an Anchor program that invokes ThawCpi from light_token::instruction\n" +
+    "  2. The mint must have been created with a freezeAuthority\n" +
+    "  3. Reference: examples-light-token/programs/anchor/basic-instructions/thaw/\n" +
+    "\n" +
+    "See: https://github.com/Lightprotocol/program-examples",
   );
 }

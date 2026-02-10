@@ -10,6 +10,7 @@ import { loadLightBalances } from "./tools/loadBalances";
 import { burnLightTokens } from "./tools/burn";
 import { freezeLightAccount } from "./tools/freeze";
 import { thawLightAccount } from "./tools/thaw";
+import { createNullifier } from "./tools/createNullifier";
 import { createMintAction } from "./actions/createMint";
 import { createAtaAction } from "./actions/createAta";
 import { mintToAction } from "./actions/mintTo";
@@ -21,6 +22,7 @@ import { loadBalancesAction } from "./actions/loadBalances";
 import { burnAction } from "./actions/burn";
 import { freezeAction } from "./actions/freeze";
 import { thawAction } from "./actions/thaw";
+import { createNullifierAction } from "./actions/createNullifier";
 
 export const LightPlugin: Plugin = {
   name: "light-protocol",
@@ -36,6 +38,7 @@ export const LightPlugin: Plugin = {
     burnLightTokens,
     freezeLightAccount,
     thawLightAccount,
+    createNullifier,
   },
   actions: [
     createMintAction,
@@ -49,6 +52,7 @@ export const LightPlugin: Plugin = {
     burnAction,
     freezeAction,
     thawAction,
+    createNullifierAction,
   ],
   initialize(_agent: SolanaAgentKit): void {},
 };

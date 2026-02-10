@@ -12,6 +12,7 @@
     "test:management": "npx ts-node tests/management.test.ts",
     "test:nullifier": "npx ts-node tests/nullifier.test.ts",
     "test:agent": "npx ts-node tests/agent.test.ts",
+    "test:e2e": "npx ts-node tests/e2e.test.ts",
     "chatbot": "npx ts-node src/agent/chatbot.ts",
     "setup-agent": "npx ts-node scripts/setup-agent.ts"
   },

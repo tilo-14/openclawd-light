@@ -1,25 +1,22 @@
-import { PublicKey } from "@solana/web3.js";
 import { SolanaAgentKit } from "solana-agent-kit";
-import { createRpc } from "@lightprotocol/stateless.js";
-import { extractKeypair } from "./createMint";
 
 export async function burnLightTokens(
-  agent: SolanaAgentKit,
-  params: {
+  _agent: SolanaAgentKit,
+  _params: {
     mint: string;
     amount: number;
     decimals: number;
   },
 ): Promise<{ transactionSignature: string }> {
-  const _rpc = createRpc(agent.connection.rpcEndpoint);
-  const _payer = extractKeypair(agent);
-  const _mintPubkey = new PublicKey(params.mint);
-  const _rawAmount = params.amount * 10 ** params.decimals;
-
-  // TODO: Burn requires a deployed CPI program (burn instruction via CompressedTokenProgram).
-  // The convenience SDK does not export a top-level burn function.
-  // Implement when the burn CPI program is deployed on devnet.
   throw new Error(
-    "Burn is not yet supported. Requires a deployed CPI burn program on devnet.",
+    "[NOT IMPLEMENTED] burnLightTokens requires a deployed Anchor CPI program.\n" +
+    "\n" +
+    "@lightprotocol/compressed-token v0.22.0 does not export a burn() function.\n" +
+    "Burning compressed tokens requires:\n" +
+    "  1. Deploy an Anchor program that invokes BurnCpi from light_token::instruction\n" +
+    "  2. Reference: examples-light-token/programs/anchor/basic-instructions/burn/\n" +
+    "  3. Call the deployed program from this tool with the token account and proof\n" +
+    "\n" +
+    "See: https://github.com/Lightprotocol/program-examples",
   );
 }

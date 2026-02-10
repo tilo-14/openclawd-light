@@ -10,3 +10,4 @@ export { loadLightBalances } from "./tools/loadBalances";
 export { burnLightTokens } from "./tools/burn";
 export { freezeLightAccount } from "./tools/freeze";
 export { thawLightAccount } from "./tools/thaw";
+export { createNullifier } from "./tools/createNullifier";
